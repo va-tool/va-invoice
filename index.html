@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>va-invoice: tra cứu và tải hàng loạt hóa đơn điện tử</title>
+<meta name="description" content="Phần mềm Windows giúp kế toán tra cứu, tải hàng loạt XML, PDF và kiểm tra hóa đơn điện tử từ cổng Tổng cục Thuế. Dùng thử miễn phí theo lượt.">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap nav">
+  <a class="logo" href="#"><img src="assets/icon.png" alt="" width="32" height="32">va-invoice</a>
+  <a class="btn" href="#lien-he">Liên hệ báo giá</a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>Tải hóa đơn điện tử cả kỳ</h1>
+    <p>Tra cứu, tải hàng loạt, kiểm tra trong một phần mềm.</p>
+    <div class="actions">
+      <a class="btn" id="btn-tai" href="https://github.com/va-tool/va-invoice/releases/latest/download/va-invoice.exe">Tải bản dùng thử</a>
+      <a class="btn ghost" href="#lien-he">Liên hệ báo giá</a>
+    </div>
+    <video controls preload="none" playsinline poster="assets/poster.jpg" width="1920" height="1080">
+      <source src="assets/va-invoice-quang-cao.mp4" type="video/mp4">
+      <a href="assets/va-invoice-quang-cao.mp4">Tải video giới thiệu</a>
+    </video>
+    <p class="note">Hình và video dùng dữ liệu mẫu.</p>
+  </section>
+
+  <section class="wrap split">
+    <div>
+      <h2>Cả danh sách trong một bảng</h2>
+      <p>Hóa đơn mua vào, bán ra, kể cả hóa đơn từ máy tính tiền. Lọc nhanh, ghim cột, xuất bảng kê Excel.</p>
+    </div>
+    <img src="assets/danh-sach.jpg" alt="Bảng danh sách hóa đơn mua vào" width="1920" height="1080" loading="lazy">
+  </section>
+
+  <section class="wrap split flip">
+    <div>
+      <h2>Tải hàng loạt thành tệp ZIP</h2>
+      <p>XML hoặc PDF cho cả kỳ. Đang chạy vẫn dừng, tiếp tục và thử lại tờ lỗi được.</p>
+    </div>
+    <img src="assets/tai-hang-loat.jpg" alt="Tiến trình tải hàng loạt XML đã hoàn thành" width="1920" height="1080" loading="lazy">
+  </section>
+
+  <section class="wrap split">
+    <div>
+      <h2>Kiểm tra trước khi hạch toán</h2>
+      <p>Chữ ký số, cơ quan thuế, người mua, số tiền, thanh toán. Tờ cần xem lại được tách riêng.</p>
+    </div>
+    <img src="assets/kiem-tra.jpg" alt="Kết quả kiểm tra hợp lệ hàng loạt" width="1920" height="1080" loading="lazy">
+  </section>
+
+  <section class="wrap split flip">
+    <div>
+      <h2>Xem và in đúng mẫu</h2>
+      <p>Mỗi tờ hiển thị theo mẫu của cổng thuế, in hoặc tải PDF và XML ngay.</p>
+    </div>
+    <img src="assets/xem-hoa-don.jpg" alt="Tờ hóa đơn giá trị gia tăng mẫu" width="1920" height="1080" loading="lazy">
+  </section>
+
+  <section class="wrap">
+    <h2>Còn gì nữa</h2>
+    <ul class="list">
+      <li><h3>Nhiều công ty</h3><p>Mỗi mã số thuế giữ phiên đăng nhập riêng, captcha được đọc tự động.</p></li>
+      <li><h3>Tra cứu mã số thuế</h3><p>Từng mã hoặc hàng loạt từ tệp Excel.</p></li>
+      <li><h3>Đọc hóa đơn XML</h3><p>Mở tệp XML như tờ hóa đơn và đối chiếu với cơ quan thuế.</p></li>
+      <li><h3>Tự đồng bộ theo lịch</h3><p>Lấy hóa đơn mới và báo số chưa xem.</p></li>
+      <li><h3>PDF gốc của hãng phát hành</h3><p>Đang thử nghiệm. Một số cổng vẫn phải tải tay.</p></li>
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>Dùng thử thế nào?</summary><p>Miễn phí theo lượt: mỗi thao tác trừ lượt. Hết lượt thì kích hoạt bản quyền để dùng tiếp.</p></details>
+    <details><summary>Bản quyền tính ra sao?</summary><p>Có loại theo thời hạn và vĩnh viễn, gắn theo máy. Liên hệ để nhận báo giá.</p></details>
+    <details><summary>Mật khẩu cổng thuế lưu ở đâu?</summary><p>Trên máy của bạn, được mã hóa. Riêng ảnh captcha được gửi tới máy chủ của va-invoice để đọc.</p></details>
+    <details><summary>Chạy trên máy nào?</summary><p>Bản phát hành hiện tại dành cho Windows 64-bit và cần có mạng. Bản cài đặt MSI và các gói khác nằm ở <a href="https://github.com/va-tool/va-invoice/releases/latest">trang Releases</a>.</p></details>
+  </section>
+
+  <section class="wrap contact" id="lien-he">
+    <h2>Nhận báo giá bản quyền</h2>
+    <p>Cho biết số công ty và lượng hóa đơn mỗi tháng.</p>
+    <a class="btn" href="mailto:vainvoice44@gmail.com?subject=B%C3%A1o%20gi%C3%A1%20va-invoice">vainvoice44@gmail.com</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>va-invoice là phần mềm độc lập, không phải sản phẩm của Tổng cục Thuế.</p>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById("btn-tai");
+  if (!btn) return;
+  fetch("https://api.github.com/repos/va-tool/va-invoice/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      var ten = rel.assets.map(function (a) { return a.name; });
+      if (ten.indexOf("va-invoice.exe") !== -1) return;
+      var setup = rel.assets.filter(function (a) { return /x64-setup\.exe$/.test(a.name); })[0];
+      if (setup) btn.href = setup.browser_download_url;
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

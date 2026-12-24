@@ -1,0 +1,71 @@
+/* Hallmark · theme: brand-amber (bộ màu sẵn có của app, không deal) · genre: modern-minimal · shape: hero video + split xen kẽ */
+:root {
+  --paper: oklch(0.99 0.006 80);
+  --ink: oklch(0.24 0.02 60);
+  --muted: oklch(0.45 0.025 60);
+  --brand: oklch(0.47 0.1 65);
+  --brand-hover: oklch(0.4 0.09 62);
+  --brand-ink: oklch(0.99 0.005 80);
+  --soft: oklch(0.97 0.017 85);
+  --line: oklch(0.9 0.02 80);
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --radius: 0.625rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--font); }
+.wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6rem; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 1rem; color: var(--muted); }
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--brand); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+.logo img { border-radius: 8px; }
+
+.btn {
+  display: inline-block; padding: 0.7rem 1.3rem; border-radius: var(--radius); border: 1px solid var(--brand);
+  background: var(--brand); color: var(--brand-ink); font-weight: 600; text-decoration: none;
+  transition: background-color 160ms, transform 160ms;
+}
+.btn:hover { background: var(--brand-hover); }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: transparent; color: var(--brand); }
+.btn.ghost:hover { background: var(--soft); }
+
+.hero { text-align: center; padding-block: 2rem 4rem; }
+.hero p { font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; }
+.hero video, .split img { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--soft); }
+.hero .note { font-size: 0.9rem; margin-top: 0.6rem; }
+
+section { padding-block: 3.5rem; scroll-margin-top: 1rem; }
+.split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.5rem; align-items: center; }
+.split.flip > div { order: 2; }
+.split.flip { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+
+.list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.list p, .list h3 { margin: 0; }
+
+details { border-top: 1px solid var(--line); padding-block: 0.9rem; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 0.6rem 0 0; max-width: 46rem; }
+
+.contact { text-align: center; background: var(--soft); border-radius: var(--radius); padding-inline: 1.25rem; }
+footer { padding-block: 2rem; font-size: 0.9rem; }
+
+@media (max-width: 48rem) {
+  .split, .split.flip, .list li { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .split.flip > div { order: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
