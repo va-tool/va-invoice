@@ -69,3 +69,16 @@ footer { padding-block: 2rem; font-size: 0.9rem; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+button.btn { font: inherit; font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+
+dialog { width: min(26rem, 100% - 2rem); max-height: calc(100% - 2rem); padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: oklch(0.2 0.02 60 / 0.6); }
+dialog h2 { font-size: 1.4rem; }
+dialog label { display: block; margin-bottom: 0.75rem; font-weight: 600; font-size: 0.95rem; }
+dialog input:not([type=checkbox]) { display: block; width: 100%; margin-top: 0.25rem; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; font-weight: 400; background: white; color: var(--ink); }
+dialog .check { display: flex; gap: 0.5rem; align-items: baseline; font-weight: 400; }
+dialog .hint { font-size: 0.85rem; margin-top: -0.4rem; }
+dialog #bao-tai { min-height: 1.6em; margin: 0.5rem 0; color: var(--ink); }
+dialog .actions { margin: 0; }

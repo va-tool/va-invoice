@@ -20,7 +20,7 @@
     <h1>Tải hóa đơn điện tử cả kỳ</h1>
     <p>Tra cứu, tải hàng loạt, kiểm tra trong một phần mềm.</p>
     <div class="actions">
-      <a class="btn" id="btn-tai" href="https://github.com/va-tool/va-invoice/releases/latest/download/va-invoice.exe">Tải bản dùng thử</a>
+      <button type="button" class="btn" id="btn-tai">Tải bản dùng thử</button>
       <a class="btn ghost" href="#lien-he">Liên hệ báo giá</a>
     </div>
     <video controls preload="none" playsinline poster="assets/poster.jpg" width="1920" height="1080">
@@ -78,7 +78,7 @@
     <details><summary>Dùng thử thế nào?</summary><p>Miễn phí theo lượt: mỗi thao tác trừ lượt. Hết lượt thì kích hoạt bản quyền để dùng tiếp.</p></details>
     <details><summary>Bản quyền tính ra sao?</summary><p>Có loại theo thời hạn và vĩnh viễn, gắn theo máy. Liên hệ để nhận báo giá.</p></details>
     <details><summary>Mật khẩu cổng thuế lưu ở đâu?</summary><p>Trên máy của bạn, được mã hóa. Riêng ảnh captcha được gửi tới máy chủ của va-invoice để đọc.</p></details>
-    <details><summary>Chạy trên máy nào?</summary><p>Bản phát hành hiện tại dành cho Windows 64-bit và cần có mạng. Bản cài đặt MSI và các gói khác nằm ở <a href="https://github.com/va-tool/va-invoice/releases/latest">trang Releases</a>.</p></details>
+    <details><summary>Chạy trên máy nào?</summary><p>Bản phát hành hiện tại dành cho Windows 64-bit và cần có mạng.</p></details>
   </section>
 
   <section class="wrap contact" id="lien-he">
@@ -91,20 +91,98 @@
 <footer class="wrap">
   <p>va-invoice là phần mềm độc lập, không phải sản phẩm của Tổng cục Thuế.</p>
 </footer>
+<dialog id="hop-tai" aria-labelledby="tieu-de-tai">
+  <form id="form-tai" novalidate>
+    <h2 id="tieu-de-tai">Tải bản dùng thử</h2>
+    <p>Để lại thông tin, chúng tôi gửi bạn link tải ngay.</p>
+    <label>Họ và tên<input name="full_name" autocomplete="name" maxlength="100" required></label>
+    <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="254"></label>
+    <p class="hint">Cần ít nhất số điện thoại hoặc email.</p>
+    <label class="check"><input name="consent" type="checkbox" required>Tôi đồng ý để va-invoice liên hệ tư vấn theo thông tin này.</label>
+    <div id="o-xac-minh"></div>
+    <p id="bao-tai" role="alert"></p>
+    <div class="actions">
+      <button type="submit" class="btn">Tải về</button>
+      <button type="button" class="btn ghost" id="dong-tai">Đóng</button>
+    </div>
+  </form>
+</dialog>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 (function () {
-  var btn = document.getElementById("btn-tai");
-  if (!btn) return;
-  fetch("https://api.github.com/repos/va-tool/va-invoice/releases/latest")
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (rel) {
-      if (!rel || !rel.assets) return;
-      var ten = rel.assets.map(function (a) { return a.name; });
-      if (ten.indexOf("va-invoice.exe") !== -1) return;
-      var setup = rel.assets.filter(function (a) { return /x64-setup\.exe$/.test(a.name); })[0];
-      if (setup) btn.href = setup.browser_download_url;
+  var local = location.hostname === "localhost";
+  var API = local ? "http://localhost:8787" : "https://va-invoice-license.va-invoice-vietanh.workers.dev";
+  // Sitekey là khóa công khai; khóa 1x0000… là khóa test của Cloudflare.
+  var SITEKEY = local ? "1x00000000000000000000AA" : "0x4AAAAAAHAtCoAboxBPdBQu";
+  var KHONG_XAC_MINH = "Không tải được khung xác minh. Hãy tắt chặn quảng cáo cho trang này rồi tải lại trang.";
+
+  var hop = document.getElementById("hop-tai");
+  var form = document.getElementById("form-tai");
+  var bao = document.getElementById("bao-tai");
+  var nut = form.querySelector("[type=submit]");
+  var widget = null;
+
+  function hien(text) { bao.textContent = text; }
+
+  function veXacMinh(lanThu) {
+    if (widget !== null) return;
+    if (window.turnstile) {
+      widget = window.turnstile.render("#o-xac-minh", { sitekey: SITEKEY });
+      hien("");
+    } else if (lanThu < 20) {
+      setTimeout(function () { veXacMinh(lanThu + 1); }, 250);
+    } else {
+      hien(KHONG_XAC_MINH);
+    }
+  }
+
+  document.getElementById("btn-tai").addEventListener("click", function () {
+    hien("");
+    hop.showModal();
+    veXacMinh(0);
+  });
+  document.getElementById("dong-tai").addEventListener("click", function () { hop.close(); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var data = {
+      full_name: f.full_name.value.trim(),
+      phone: f.phone.value.trim(),
+      email: f.email.value.trim(),
+      consent: f.consent.checked
+    };
+    if (data.full_name.length < 2) return hien("Vui lòng nhập họ và tên.");
+    if (!data.phone && !data.email) return hien("Vui lòng nhập số điện thoại hoặc email.");
+    if (!data.consent) return hien("Vui lòng đồng ý để được liên hệ.");
+    if (widget === null) return hien(KHONG_XAC_MINH);
+    data.turnstile_token = window.turnstile.getResponse(widget);
+    if (!data.turnstile_token) return hien("Vui lòng chờ xác minh xong rồi bấm lại.");
+
+    nut.disabled = true;
+    hien("Đang gửi…");
+    fetch(API + "/api/v1/download-request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
     })
-    .catch(function () {});
+      .then(function (r) {
+        return r.json().then(function (kq) {
+          if (!r.ok || !kq.url) throw new Error(kq.error || "");
+          hien("Đang tải về. Nếu chưa thấy file, hãy bấm Tải về lần nữa.");
+          location.href = kq.url;
+        });
+      })
+      .catch(function (err) {
+        // TypeError/SyntaxError là lỗi mạng hoặc máy chủ trả nội dung lạ
+        hien(err.name === "Error" && err.message ? err.message : "Không kết nối được máy chủ, vui lòng thử lại.");
+      })
+      .then(function () {
+        nut.disabled = false;
+        window.turnstile.reset(widget); // token chỉ dùng được một lần
+      });
+  });
 })();
 </script>
 </body>
