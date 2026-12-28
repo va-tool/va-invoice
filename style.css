@@ -43,6 +43,10 @@ a { color: var(--brand); }
 .hero p { font-size: 1.2rem; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; }
 .hero video, .split img, .wide img { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--soft); }
+.phim { position: relative; }
+.phim .btn { position: absolute; top: 1rem; right: 1rem; box-shadow: 0 2px 12px oklch(0.2 0.02 60 / 0.35); }
+.phim .btn[hidden] { display: none; }
+@media (max-width: 40rem) { .phim .btn { top: 0.5rem; right: 0.5rem; padding: 0.35rem 0.8rem; font-size: 0.9rem; } }
 .hero .note { font-size: 0.9rem; margin-top: 0.6rem; }
 
 section { padding-block: 3.5rem; scroll-margin-top: 1rem; }

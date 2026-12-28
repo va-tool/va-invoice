@@ -23,10 +23,13 @@
       <button type="button" class="btn" id="btn-tai">Tải bản dùng thử</button>
       <a class="btn ghost" href="#lien-he">Liên hệ báo giá</a>
     </div>
-    <video controls preload="none" playsinline poster="assets/poster.jpg" width="1920" height="1080">
+    <div class="phim">
+    <video id="phim" autoplay muted controls playsinline poster="assets/poster.jpg" width="1920" height="1080">
       <source src="assets/va-invoice-quang-cao.mp4" type="video/mp4">
       <a href="assets/va-invoice-quang-cao.mp4">Tải video giới thiệu</a>
     </video>
+    <button type="button" class="btn" id="bat-tieng" hidden>Bật tiếng</button>
+    </div>
     <p class="note">Hình và video dùng dữ liệu mẫu.</p>
   </section>
 
@@ -114,6 +117,23 @@
     </div>
   </form>
 </dialog>
+<script>
+// Trình duyệt chỉ cho tự phát khi tắt tiếng, nên có nút bật tiếng: phát lại từ đầu để nghe trọn lời giới thiệu.
+(function () {
+  var phim = document.getElementById("phim");
+  var nut = document.getElementById("bat-tieng");
+  function capNhat() { nut.hidden = !phim.muted; }
+  phim.addEventListener("volumechange", capNhat);
+  nut.addEventListener("click", function () {
+    phim.currentTime = 0;
+    phim.muted = false;
+    phim.volume = 1;
+    phim.play();
+    phim.focus();
+  });
+  capNhat();
+})();
+</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 (function () {
